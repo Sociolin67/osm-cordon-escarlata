@@ -326,3 +326,89 @@ h3.separado { margin-top: 2.4rem; }
 }
 .gobernante img.distintivo { width: 120px; height: 120px; margin: 1.4rem auto 0; }
 .gobernante .correo { margin: .4rem 0 0; font-size: 1rem; overflow-wrap: anywhere; }
+
+/* ── 16. Lectura y sobriedad (31-dic-2026) ────────────────────────────────
+   Letra mayor, rótulos sin mayúsculas espaciadas, menos cajas y sombras.
+   Para volver atrás basta con quitar este bloque. */
+html { font-size: 112.5%; }
+nav.principal *, .nav-movil a, .boton, .boton-borde, .tarjeta .etiqueta, .gobernante .cargo,
+.camino li, .acceso-orden .rotulo, footer h2, .formulario label { letter-spacing: normal; text-transform: none; }
+nav.principal { padding: .6rem 1.6rem; }
+.nav-titulo { font-size: .86rem; line-height: 1.35; }
+.nav-enlaces { gap: 1.5rem; }
+.nav-enlaces a { font-size: .86rem; color: #EDF0F5; white-space: nowrap; }
+.nav-movil a { font-size: 1rem; color: #EDF0F5; }
+.idioma a { font-size: .8rem; }
+h1 { font-weight: 400; }
+h2, h3 { font-weight: 600; }
+.seccion-titulo { margin-bottom: 1.4rem; text-wrap: balance; }
+.seccion-titulo::after { display: none; }
+.seccion { padding: 3.4rem 0; }
+.entradilla { font-size: 1.25rem; color: var(--texto); text-wrap: pretty; }
+.entradilla.nota-foto { margin: .4rem auto 1.6rem; font-size: 1rem; }
+.botones.separado { margin-top: 2rem; }
+.boton, .boton-borde { font-size: .92rem; padding: .7rem 1.4rem; }
+.portada .franja { background: var(--granate); border-bottom: 5px solid var(--escarlata); }
+.accesos { display: flex; gap: 1.4rem; justify-content: center; }
+.accesos .sello { width: clamp(120px, 16vw, 190px); }
+.acceso-orden .rotulo { font-size: .92rem; text-align: center; }
+.contenedor.medio { max-width: 760px; }
+.contenedor.amplio { max-width: 1000px; }
+/* Sin sombras ni barra superior en las fichas */
+.tarjeta { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+.tarjeta .cuerpo { padding: 1.1rem 0 0; }
+.tarjeta .etiqueta { font-family: var(--f-texto); font-size: 1.05rem; font-style: italic; margin-bottom: .15rem; }
+.tarjeta h3 { font-size: 1.3rem; }
+/* Grados: lista con filete fino */
+.grados { gap: 0; grid-template-columns: 1fr; max-width: 52rem; margin: 0 auto; border-bottom: 1px solid var(--linea); }
+.grados .tarjeta { border-top: 1px solid var(--linea); }
+.grados .cuerpo { display: grid; grid-template-columns: 15rem 1fr; gap: 0 2rem; padding: 1.3rem 0; }
+.grados .etiqueta, .grados h3 { grid-column: 1; }
+.grados h3 { margin: 0; }
+.grados p { grid-column: 2; grid-row: 1 / span 2; }
+.grados .cuerpo { grid-template-rows: auto 1fr; }
+/* Gobierno, Cónclaves y Consistorios */
+.contenedor > h3.grupo { max-width: none; margin: 2.8rem 0 .4rem; text-align: center; }
+.contenedor > .seccion-titulo + h3.grupo { margin-top: 0; }
+.gobernante .cuerpo { padding: .9rem .6rem 0; }
+.gobernante .cargo { font-family: var(--f-texto); font-size: 1.08rem; line-height: 1.3; margin-bottom: .1rem; }
+.gobernante .nombre { font-size: 1.22rem; line-height: 1.3; text-wrap: balance; }
+:lang(es) .gobernante .trato { display: block; font-weight: 500; font-size: 1.08rem; }
+.gobernante img.retrato { width: 140px; height: 140px; }
+.gobernante img.distintivo { width: 150px; height: 150px; }
+.distintivos { grid-template-columns: repeat(4, 1fr); gap: 1.6rem 1rem; }
+.distintivos.tres { grid-template-columns: repeat(3, 1fr); }
+/* Camino de ingreso en una línea */
+.contenedor > ol.camino { max-width: none; }
+.camino { gap: .4rem 0; font-size: 1.05rem; }
+.camino li { font-size: 1.05rem; padding: 0; border: 0; background: none; }
+.camino li:not(:last-child)::after { content: "→" / ""; padding: 0 .8rem; font-family: var(--f-texto); }
+.video, .galeria-pista { box-shadow: none; }
+.fotos { align-items: start; }
+.fotos .foto { margin: 0 0 1.6rem; }
+.cronica .fecha { color: var(--texto-suave); font-size: 1.08rem; }
+.galeria-puntos { display: none; }
+.galeria-contador { font-size: 1.05rem; color: var(--texto); }
+.formulario { padding: 0; background: none; border: 0; box-shadow: none; }
+.formulario label { font-family: var(--f-texto); font-size: 1.12rem; font-weight: 600; }
+.formulario .check { font-weight: 400; font-size: 1.1rem; }
+.formulario input, .formulario select, .formulario textarea { background: #fff; border-color: #8E8173; }
+.formulario .nota { font-size: 1.05rem; }
+footer h2 { font-size: 1rem; }
+.pie-final { font-size: 1rem; color: #B9C2D2; }
+@media (max-width: 1040px) {
+  .nav-enlaces, nav.principal > .idioma { display: none; }
+  .nav-hamburguesa { display: flex; }
+}
+@media (max-width: 640px) {
+  .nav-titulo { font-size: .8rem; }
+  .seccion { padding: 2.4rem 0; }
+  .grados .cuerpo { display: block; }
+  .grados h3 { margin-bottom: .4rem; }
+  .distintivos, .distintivos.tres { grid-template-columns: repeat(2, 1fr); }
+  .gobernante img.distintivo { width: 120px; height: 120px; }
+  .cupula .retrato { margin-top: .6rem; }
+  .camino { display: grid; justify-items: center; }
+  .camino li { text-align: center; }
+  .camino li:not(:last-child)::after { content: "↓" / ""; display: block; padding: 0; }
+}
