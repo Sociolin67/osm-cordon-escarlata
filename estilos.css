@@ -412,3 +412,15 @@ footer h2 { font-size: 1rem; }
   .camino li { text-align: center; }
   .camino li:not(:last-child)::after { content: "↓" / ""; display: block; padding: 0; }
 }
+
+/* 17. Letra ampliada, dedo y selección (31-12-2026) */
+h1, h2, h3, a, p, li { overflow-wrap: break-word; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
+::selection { background: var(--granate); color: #fff; }
+.nav-hamburguesa { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; flex-shrink: 0; }
+.formulario .check input { width: 22px; height: 22px; flex-shrink: 0; margin-top: .2rem; accent-color: var(--granate); }
+@media (max-width: 640px) {
+  .franja > *, .franja .contenedor > *, .fotos > *, .galeria > * { min-width: 0; }
+  .franja h1 { font-size: min(2rem, 11.5vw); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .acceso-orden .sello { transition: none; } }
